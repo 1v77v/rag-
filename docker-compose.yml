@@ -1,0 +1,22 @@
+version: "3.9"
+
+services:
+  api:
+    build:
+      context: ./backend
+    container_name: rag-api
+    env_file:
+      - ./.env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data/chroma:/app/data/chroma
+
+  web:
+    build:
+      context: ./frontend
+    container_name: rag-web
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api
